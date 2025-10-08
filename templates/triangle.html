@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Triangle Area</title>
+</head>
+<body>
+    <h1>Compute Area of a Triangle</h1>
+    <form method="post">
+        Base: <input type="number" name="base" step="any"><br>
+        Height: <input type="number" name="height" step="any"><br>
+        <button type="submit">Compute</button>
+    </form>
+    {% if area %}
+        <p>The Area of your triangle is : <strong>{{ area }}</strong></p>
+    {% endif %}
+    <a href="/works">Back to Works</a>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Circle Area</title>
+</head>
+<body>
+    <h1>Compute Area of a Circle</h1>
+    <form method="post">
+        Radius: <input type="number" name="radius" step="any"><br>
+        <button type="submit">Compute</button>
+    </form>
+    {% if area %}
+        <p>The Area of your circle is: <strong>{{ area }}</strong></p>
+    {% endif %}
+    <a href="/works">Back to Works</a>
+</body>
+</html>
