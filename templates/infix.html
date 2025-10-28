@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Infix to Postfix Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Infix to Postfix Converter</h1>
+    <div class="container">
+        <div class="card">
+            <p>Enter an infix expression (like <b>A + B * C</b>) to see its postfix form.</p>
+            <form method="POST">
+                <input type="text" name="infix_expr" placeholder="Enter infix expression" required>
+                <button type="submit">Convert to Postfix</button>
+            </form>
+            {% if postfix_result %}
+                <p><b>Postfix Result:</b> {{ postfix_result }}</p>
+            {% endif %}
+            <a href="/works">Back to Works</a>
+        </div>
+    </div>
+    <footer>© 2025 My Flask App</footer>
+</body>
+</html>

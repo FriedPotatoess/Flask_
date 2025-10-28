@@ -45,6 +45,40 @@ def circle():
             area = "Invalid input"
     return render_template('circle.html', area=area)
 
+def infix_to_postfix(expression):
+    precedence = {'+':1, '-':1, '*':2, '/':2, '^':3}
+    stack = []
+    output = []
+
+    for char in expression:
+        if char.isalnum():  
+            output.append(char)
+        elif char == '(':
+            stack.append(char)
+        elif char == ')':
+            while stack and stack[-1] != '(':
+                output.append(stack.pop())
+            if stack:
+                stack.pop()
+        elif char in precedence:
+            while stack and stack[-1] != '(' and precedence.get(stack[-1], 0) >= precedence[char]:
+                output.append(stack.pop())
+            stack.append(char)
+
+    while stack:
+        output.append(stack.pop())
+
+    return ' '.join(output)
+
+
+@app.route('/infix', methods=['GET', 'POST'])
+def infix():
+    postfix_result = None
+    if request.method == 'POST':
+        infix_expr = request.form.get('infix_expr', '')
+        postfix_result = infix_to_postfix(infix_expr.replace(" ", ""))
+    return render_template('infix.html', postfix_result=postfix_result)
+
 @app.route('/contact')
 def contact():
     return render_template('contact.html')
